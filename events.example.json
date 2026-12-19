@@ -1,0 +1,167 @@
+[
+  {
+    "numero_evenement": "EVT-001",
+    "date_evenement": "2021-01-15",
+    "type_evenement": "Création",
+    "entite_detentrice": "Camille Martin",
+    "entite_detenue": "Atlas Holding",
+    "pourcentage_detention": 100,
+    "methode_consolidation": "Non applicable",
+    "type_entite_detentrice": "Personne physique",
+    "type_entite_detenue": "Holding"
+  },
+  {
+    "numero_evenement": "EVT-002",
+    "date_evenement": "2021-06-02",
+    "type_evenement": "Création",
+    "entite_detentrice": "Atlas Holding",
+    "entite_detenue": "Orion Digital",
+    "pourcentage_detention": 100,
+    "methode_consolidation": "Intégration globale",
+    "type_entite_detentrice": "Holding",
+    "type_entite_detenue": "Société opérationnelle"
+  },
+  {
+    "numero_evenement": "EVT-003",
+    "date_evenement": "2022-03-10",
+    "type_evenement": "Acquisition",
+    "entite_detentrice": "Atlas Holding",
+    "entite_detenue": "Horizon Conseil",
+    "pourcentage_detention": 65,
+    "methode_consolidation": "Intégration globale",
+    "type_entite_detentrice": "Holding",
+    "type_entite_detenue": "Société opérationnelle"
+  },
+  {
+    "numero_evenement": "EVT-003",
+    "date_evenement": "2022-03-10",
+    "type_evenement": "Acquisition",
+    "entite_detentrice": "Nova Invest",
+    "entite_detenue": "Horizon Conseil",
+    "pourcentage_detention": 35,
+    "methode_consolidation": "Hors périmètre",
+    "type_entite_detentrice": "Investisseur externe",
+    "type_entite_detenue": "Société opérationnelle"
+  },
+  {
+    "numero_evenement": "EVT-004",
+    "date_evenement": "2023-02-01",
+    "type_evenement": "Création",
+    "entite_detentrice": "Atlas Holding",
+    "entite_detenue": "Atlas Immobilier",
+    "pourcentage_detention": 100,
+    "methode_consolidation": "Intégration globale",
+    "type_entite_detentrice": "Holding",
+    "type_entite_detenue": "Holding"
+  },
+  {
+    "numero_evenement": "EVT-005",
+    "date_evenement": "2023-04-20",
+    "type_evenement": "Acquisition",
+    "entite_detentrice": "Atlas Immobilier",
+    "entite_detenue": "SCI Rivage",
+    "pourcentage_detention": 80,
+    "methode_consolidation": "Intégration globale",
+    "type_entite_detentrice": "Holding",
+    "type_entite_detenue": "Immobilier"
+  },
+  {
+    "numero_evenement": "EVT-005",
+    "date_evenement": "2023-04-20",
+    "type_evenement": "Acquisition",
+    "entite_detentrice": "Camille Martin",
+    "entite_detenue": "SCI Rivage",
+    "pourcentage_detention": 20,
+    "methode_consolidation": "Non applicable",
+    "type_entite_detentrice": "Personne physique",
+    "type_entite_detenue": "Immobilier"
+  },
+  {
+    "numero_evenement": "EVT-006",
+    "date_evenement": "2024-07-12",
+    "type_evenement": "Augmentation de capital",
+    "entite_detentrice": "Atlas Holding",
+    "entite_detenue": "Orion Digital",
+    "pourcentage_detention": 75,
+    "methode_consolidation": "Intégration globale",
+    "type_entite_detentrice": "Holding",
+    "type_entite_detenue": "Société opérationnelle"
+  },
+  {
+    "numero_evenement": "EVT-006",
+    "date_evenement": "2024-07-12",
+    "type_evenement": "Augmentation de capital",
+    "entite_detentrice": "Nova Invest",
+    "entite_detenue": "Orion Digital",
+    "pourcentage_detention": 25,
+    "methode_consolidation": "Hors périmètre",
+    "type_entite_detentrice": "Investisseur externe",
+    "type_entite_detenue": "Société opérationnelle"
+  },
+  {
+    "numero_evenement": "EVT-007",
+    "date_evenement": "2025-03-14",
+    "type_evenement": "Acquisition",
+    "entite_detentrice": "Atlas Holding",
+    "entite_detenue": "Studio Nacre",
+    "pourcentage_detention": 30,
+    "methode_consolidation": "Mise en équivalence",
+    "type_entite_detentrice": "Holding",
+    "type_entite_detenue": "Société opérationnelle"
+  },
+  {
+    "numero_evenement": "EVT-007",
+    "date_evenement": "2025-03-14",
+    "type_evenement": "Acquisition",
+    "entite_detentrice": "Lumen Ventures",
+    "entite_detenue": "Studio Nacre",
+    "pourcentage_detention": 70,
+    "methode_consolidation": "Intégration globale",
+    "type_entite_detentrice": "Investisseur externe",
+    "type_entite_detenue": "Société opérationnelle"
+  },
+  {
+    "numero_evenement": "EVT-008",
+    "date_evenement": "2026-02-18",
+    "type_evenement": "Cession",
+    "entite_detentrice": "Atlas Holding",
+    "entite_detenue": "Horizon Conseil",
+    "pourcentage_detention": 0,
+    "methode_consolidation": "Hors périmètre",
+    "type_entite_detentrice": "Holding",
+    "type_entite_detenue": "Société opérationnelle"
+  },
+  {
+    "numero_evenement": "EVT-008",
+    "date_evenement": "2026-02-18",
+    "type_evenement": "Cession",
+    "entite_detentrice": "Nova Invest",
+    "entite_detenue": "Horizon Conseil",
+    "pourcentage_detention": 100,
+    "methode_consolidation": "Intégration globale",
+    "type_entite_detentrice": "Investisseur externe",
+    "type_entite_detenue": "Société opérationnelle"
+  },
+  {
+    "numero_evenement": "EVT-009",
+    "date_evenement": "2026-10-28",
+    "type_evenement": "Acquisition",
+    "entite_detentrice": "Atlas Holding",
+    "entite_detenue": "Studio Nacre",
+    "pourcentage_detention": 55,
+    "methode_consolidation": "Intégration globale",
+    "type_entite_detentrice": "Holding",
+    "type_entite_detenue": "Société opérationnelle"
+  },
+  {
+    "numero_evenement": "EVT-009",
+    "date_evenement": "2026-10-28",
+    "type_evenement": "Cession",
+    "entite_detentrice": "Lumen Ventures",
+    "entite_detenue": "Studio Nacre",
+    "pourcentage_detention": 45,
+    "methode_consolidation": "Mise en équivalence",
+    "type_entite_detentrice": "Investisseur externe",
+    "type_entite_detenue": "Société opérationnelle"
+  }
+]

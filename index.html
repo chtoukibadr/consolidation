@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas capitalistique — Graphe juridique</title>
+<meta name="description" content="Explorer dans le temps les liens de détention d'un groupe de sociétés fictif.">
+<link rel="stylesheet" href="style.css">
+<script src="d3.min.js" defer></script><script src="api-config.js" defer></script><script src="api.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></div><div><h1>Atlas capitalistique</h1><p>Historique des participations</p></div></div><div class="top-right"><span class="sample" id="sourceBadge"><span class="dot"></span><span id="sourceBadgeText">Exemple local</span></span><button class="secondary" id="exportTop">Exporter CSV</button></div></header>
+<main>
+<section class="data-source panel" aria-label="Source des événements">
+  <div class="source-heading"><div><h2>Source des données</h2><p id="apiStatus" role="status" aria-live="polite">Exemple local modifiable.</p></div><label class="source-select-label">Mode <select id="dataSource"><option value="demo">Exemple local</option><option value="api">API REST (lecture seule)</option></select></label></div>
+  <div id="apiBlock" class="api-block" hidden>
+    <div class="api-row"><label for="apiUrl">URL de l’API (GET JSON)</label><div class="api-controls"><input id="apiUrl" type="text" placeholder="https://api.mon-domaine.fr/evenements" spellcheck="false" autocomplete="off"><button id="apiConnect" type="button" class="primary">Actualiser</button></div></div>
+    <details class="token-block"><summary>Authentification facultative</summary><label>Jeton Bearer (non enregistré)<input id="apiToken" type="password" autocomplete="off" placeholder="Jeton utilisateur temporaire"></label></details>
+  </div>
+</section>
+<section class="overview" aria-label="Situation à la date sélectionnée">
+<div class="date-block"><span class="eyebrow">Situation au</span><div id="snapshotDate" class="snapshot-date">—</div><div id="snapshotEvent" class="subtle">—</div></div>
+<div class="metric"><span>Entités actives</span><strong id="entityCount">—</strong></div>
+<div class="metric"><span>Liens de détention</span><strong id="linkCount">—</strong></div>
+<div class="metric"><span>Événements</span><strong id="eventCount">—</strong></div>
+</section>
+<section class="panel visual-panel">
+<div class="panel-head"><div><h2>Structure juridique</h2><p>Déplacez les entités, cliquez sur un lien ou une société pour consulter ses détails.</p></div><div class="controls"><button id="resetView" class="secondary" title="Recentrer le graphe">Recentrer</button><button id="zoomOut" class="square" aria-label="Dézoomer">−</button><button id="zoomIn" class="square" aria-label="Zoomer">+</button></div></div>
+<div class="workspace"><div class="graph-column"><div id="graphWrap" class="graph-wrap"><svg id="graph" role="img" aria-label="Graphe dynamique des détentions entre les entités"></svg><div class="graph-help" id="graphHelp">Glisser pour déplacer · Molette pour zoomer</div><div class="empty-graph" id="emptyGraph" hidden>Aucune détention à cette date.</div></div><div class="legend"><span><i class="swatch person"></i>Personne physique</span><span><i class="swatch holding"></i>Holding</span><span><i class="swatch business"></i>Société opérationnelle</span><span><i class="swatch property"></i>Immobilier</span><span><i class="swatch investor"></i>Investisseur externe</span></div></div>
+<aside class="inspector" id="inspector" aria-live="polite"></aside></div>
+<div class="timeline"><div class="timeline-head"><div><h3>Chronologie des opérations</h3><span id="timelinePosition" class="subtle"></span></div><div class="controls"><button id="prev" class="square" aria-label="Événement précédent">‹</button><button id="play" class="primary">▶ Lecture</button><button id="next" class="square" aria-label="Événement suivant">›</button></div></div><div class="track"><input type="range" min="0" max="0" value="0" step="1" id="timeline" aria-label="Choisir la date de situation"><div class="ticks" id="ticks"></div></div><div class="timeline-labels"><span id="firstDate">—</span><span id="lastDate">—</span></div></div>
+</section>
+<section class="panel ledger"><div class="panel-head"><div><h2>Registre des événements</h2><p>Chaque ligne définit la détention après l'opération. Les lignes d'un même numéro et d'une même date sont appliquées ensemble.</p></div><div class="controls"><button id="importBtn" class="secondary">Importer CSV</button><button id="addBtn" class="primary">+ Ajouter un événement</button><input id="importFile" type="file" accept=".csv,text/csv" hidden></div></div><div class="table-toolbar"><label class="filter-label">Rechercher <input type="search" id="search" placeholder="Entité, date, numéro…" aria-label="Rechercher dans le registre"></label><label class="check"><input type="checkbox" id="onlyUntil"> Jusqu'à la date sélectionnée</label><span id="rowCount" class="subtle"></span></div>
+<div class="table-scroll"><table><thead><tr><th>N° événement</th><th>Date d’événement</th><th>Type d’événement</th><th>Entité détentrice</th><th>Entité détenue</th><th class="right">% détention</th><th>Méthode de consolidation</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="ledgerBody"></tbody></table></div><div class="table-footer"><span id="saveStatus" role="status">Les modifications sont conservées dans ce navigateur.</span><button class="text-btn" id="resetData">Réinitialiser l'exemple</button></div></section>
+<p class="footnote">Les données de démonstration sont fictives. Les méthodes de consolidation sont des données saisies à titre illustratif, non calculées automatiquement. Les pourcentages affichés correspondent à la détention directe du capital.</p>
+</main>
+<dialog id="eventDialog"><form id="eventForm"><div class="modal-head"><div><h2 id="modalTitle">Ajouter un événement</h2><p>Renseignez l’état de la participation après l’opération.</p></div><button type="button" class="square" id="closeDialog" aria-label="Fermer">×</button></div><div class="form-grid"><label>N° événement<input id="fNumber" required maxlength="32" placeholder="EVT-009"></label><label>Date d’événement<input id="fDate" type="date" required></label><label class="full">Type d’événement<select id="fType"></select></label><label>Entité détentrice<input id="fHolder" list="entityList" required maxlength="64" placeholder="Nom de l’entité"><select id="fHolderKind" aria-label="Type de détentrice"></select></label><label>Entité détenue<input id="fHeld" list="entityList" required maxlength="64" placeholder="Nom de l’entité"><select id="fHeldKind" aria-label="Type de détenue"></select></label><datalist id="entityList"></datalist><label>% détention après opération<input id="fPct" type="number" min="0" max="100" step="0.0001" required></label><label>Méthode de consolidation<select id="fMethod"></select></label></div><p class="form-error" id="formError" role="alert"></p><div class="modal-actions"><button type="button" class="secondary" id="cancelDialog">Annuler</button><button type="submit" class="primary">Enregistrer</button></div></form></dialog>
+</body></html>

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Table des événements capitalistiques",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "numero_evenement",
+      "date_evenement",
+      "type_evenement",
+      "entite_detentrice",
+      "entite_detenue",
+      "pourcentage_detention",
+      "methode_consolidation"
+    ],
+    "properties": {
+      "numero_evenement": {
+        "type": [
+          "string",
+          "number"
+        ],
+        "description": "Identifiant partagé par les lignes d'une opération atomique."
+      },
+      "date_evenement": {
+        "type": "string",
+        "format": "date",
+        "description": "Date d'effet, YYYY-MM-DD."
+      },
+      "type_evenement": {
+        "type": "string"
+      },
+      "entite_detentrice": {
+        "type": "string"
+      },
+      "entite_detenue": {
+        "type": "string"
+      },
+      "pourcentage_detention": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Pourcentage direct après l'opération, 0 pour une sortie."
+      },
+      "methode_consolidation": {
+        "type": "string"
+      },
+      "type_entite_detentrice": {
+        "type": "string",
+        "enum": [
+          "Personne physique",
+          "Holding",
+          "Investisseur externe",
+          "Société opérationnelle",
+          "Immobilier"
+        ]
+      },
+      "type_entite_detenue": {
+        "type": "string",
+        "enum": [
+          "Personne physique",
+          "Holding",
+          "Investisseur externe",
+          "Société opérationnelle",
+          "Immobilier"
+        ]
+      }
+    },
+    "additionalProperties": true
+  }
+}
